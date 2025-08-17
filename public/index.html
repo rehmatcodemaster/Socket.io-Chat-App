@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+     <meta charset="UTF-8">
+     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <title>Chat App </title>
+</head>
+<body>
+     <h2>Chatting</h2>
+     <input type="text" id="message" placeholder="Type your message here...">
+     <button id="SendBtn">Send</button>
+
+     <!-- Load socket.io client -->
+     <script src="/socket.io/socket.io.js"></script>
+     <script>
+       const socket = io();
+       const SendBtn = document.getElementById('SendBtn');
+       const messageInp = document.getElementById('message');
+
+       // Send message to server
+       SendBtn.addEventListener('click', () => {
+         const message = messageInp.value;
+         console.log("You typed:", message);
+         socket.emit('chatMessage', message); // send to server
+         messageInp.value = ""; // clear input
+         socket.on('chatMessage', (msg) => {
+           console.log("Message from server:", msg);
+         });    
+       });
+
+       // Receive message from server
+       socket.on('chatMessage', (msg) => {
+         console.log("Message from server:", msg);
+       });
+     </script>
+</body>
+</html>
